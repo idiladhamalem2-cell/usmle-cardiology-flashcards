@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USMLE Step 1 — Cardiology Flashcards</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card-front: #1e293b;
+    --card-back: #134e4a;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 32px 16px 64px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 1.7rem;
+    color: var(--accent);
+  }
+  .subtitle {
+    color: var(--muted);
+    margin: 0 0 24px;
+    font-size: 0.95rem;
+  }
+  .hint {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 28px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .card {
+    background: transparent;
+    perspective: 1200px;
+    height: 240px;
+    cursor: pointer;
+  }
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+  .card.flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+  .card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  .card-front {
+    background: var(--card-front);
+    border: 1px solid #334155;
+  }
+  .card-back {
+    background: var(--card-back);
+    border: 1px solid #0d9488;
+    transform: rotateY(180deg);
+  }
+  .tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .card-back .tag { color: #5eead4; }
+  .q-text { font-size: 1rem; line-height: 1.4; flex: 1; }
+  .a-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #5eead4;
+    margin-bottom: 6px;
+  }
+  .a-text { font-size: 0.95rem; line-height: 1.45; flex: 1; }
+  .flip-cue {
+    margin-top: 12px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: right;
+  }
+  .controls {
+    text-align: center;
+    margin: 0 auto 24px;
+    max-width: 1100px;
+  }
+  button {
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  button:hover { background: #7dd3fc; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>USMLE Step 1 — Cardiology Flashcards</h1>
+    <p class="subtitle">10 high-yield cardiology questions</p>
+  </header>
+  <div class="controls">
+    <button id="resetBtn">Reset all cards</button>
+  </div>
+  <p class="hint">Click any card to flip it and reveal the answer.</p>
+  <div class="grid" id="grid"></div>
+
+<script>
+const cards = [
+  {
+    q: "A 25-year-old tall man with long limbs and lens dislocation develops sudden, tearing chest pain radiating to the back. What is the most likely diagnosis and the underlying defect?",
+    a: "Aortic dissection due to Marfan syndrome — a fibrillin-1 (FBN1) gene defect causing cystic medial degeneration of the aorta."
+  },
+  {
+    q: "Which heart sound is associated with a stiff, non-compliant ventricle (e.g., from hypertensive/concentric hypertrophy) and is heard in late diastole during atrial contraction?",
+    a: "S4 (\"atrial gallop\") — caused by atrial contraction pushing blood into a stiff ventricle. Always abnormal; reflects decreased ventricular compliance."
+  },
+  {
+    q: "A patient has a holosystolic, high-pitched \"blowing\" murmur best heard at the apex that radiates to the axilla. What is the lesion?",
+    a: "Mitral regurgitation. The murmur radiates to the axilla and is enhanced by increased afterload (e.g., handgrip)."
+  },
+  {
+    q: "What ECG finding is classic for hyperkalemia, and what is the most common order of progression?",
+    a: "Peaked T waves first → then PR prolongation and P-wave flattening → widened QRS → sine wave / asystole. Treat with IV calcium gluconate to stabilize the myocardium."
+  },
+  {
+    q: "A young athlete suddenly collapses and dies. Autopsy shows asymmetric septal hypertrophy. What is the diagnosis and the murmur's response to Valsalva?",
+    a: "Hypertrophic cardiomyopathy (often a β-myosin heavy chain mutation). The systolic murmur INCREASES with Valsalva and standing (decreased preload increases obstruction)."
+  },
+  {
+    q: "Which antihypertensive drug class is first-line in a diabetic patient with proteinuria, and what is its key protective mechanism?",
+    a: "ACE inhibitors (or ARBs). They dilate the efferent arteriole, reducing intraglomerular pressure and slowing diabetic nephropathy progression."
+  },
+  {
+    q: "A patient 3–7 days after a transmural MI develops a new harsh holosystolic murmur and acute pulmonary edema with hypotension. What mechanical complication occurred?",
+    a: "Ventricular septal rupture (rupture of the interventricular septum), causing a left-to-right shunt. (Papillary muscle rupture also occurs in this window, causing acute mitral regurgitation.)"
+  },
+  {
+    q: "What is the mechanism of action of nitroglycerin in treating angina?",
+    a: "Releases nitric oxide → increases cGMP → smooth muscle relaxation. It primarily venodilates, reducing preload and myocardial oxygen demand."
+  },
+  {
+    q: "A child has a continuous \"machine-like\" murmur heard best at the left infraclavicular area. What is the lesion, and what drug closes it?",
+    a: "Patent ductus arteriosus (PDA). Indomethacin (a prostaglandin/NSAID inhibitor) closes it; prostaglandin E1 keeps it open."
+  },
+  {
+    q: "Which cardiac ion channel/phase is responsible for the slow upstroke (phase 0) of the SA and AV nodal action potential, and which drug class blocks it?",
+    a: "Voltage-gated calcium (Ca²⁺) channels drive phase 0 in nodal (pacemaker) cells. Non-dihydropyridine calcium channel blockers (verapamil, diltiazem) slow conduction through the AV node."
+  }
+];
+
+const grid = document.getElementById('grid');
+
+cards.forEach((card, i) => {
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML = `
+    <div class="card-inner">
+      <div class="card-face card-front">
+        <div class="tag">Question ${i + 1}</div>
+        <div class="q-text">${card.q}</div>
+        <div class="flip-cue">Click to reveal answer ↻</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="tag">Answer ${i + 1}</div>
+        <div class="a-label">Answer</div>
+        <div class="a-text">${card.a}</div>
+        <div class="flip-cue">Click to flip back ↻</div>
+      </div>
+    </div>
+  `;
+  el.addEventListener('click', () => el.classList.toggle('flipped'));
+  grid.appendChild(el);
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  document.querySelectorAll('.card.flipped').forEach(c => c.classList.remove('flipped'));
+});
+</script>
+</body>
+</html>
